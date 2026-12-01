@@ -1,7 +1,15 @@
+
 import 'package:flutter/material.dart';
 
 class AnimePage extends StatefulWidget {
-  const AnimePage({super.key});
+  final String titre;
+  final int total;
+
+  const AnimePage({
+    super.key,
+    required this.titre,
+    required this.total,
+  });
 
   @override
   State<AnimePage> createState() => _AnimePageState();
@@ -9,41 +17,55 @@ class AnimePage extends StatefulWidget {
 
 class _AnimePageState extends State<AnimePage> {
   int vus = 0;
-  final int total = 37;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Animé')),
+      appBar: AppBar(
+        title: const Text('Animé'),
+      ),
+
       body: Padding(
         padding: const EdgeInsets.all(24),
+
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
+
           children: [
-            const Text(
-              'Death Note',
-              style: TextStyle(
+            // Titre de l'animé
+            Text(
+              widget.titre,
+              style: const TextStyle(
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
               ),
             ),
+
             const Text(
               'Épisodes vus',
               style: TextStyle(color: Colors.grey),
             ),
+
             const SizedBox(height: 16),
+
+            // Nombre d'épisodes vus
             Text(
-              '$vus / $total',
+              '$vus / ${widget.total}',
               style: Theme.of(context).textTheme.displayMedium,
             ),
+
             const SizedBox(height: 24),
 
-            LinearProgressIndicator(value: vus / total),
+            // Barre de progression
+            LinearProgressIndicator(
+              value: widget.total > 0 ? vus / widget.total : 0,
+            ),
 
             const SizedBox(height: 32),
 
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+
               children: [
                 // Bouton -1
                 ElevatedButton(
@@ -77,7 +99,7 @@ class _AnimePageState extends State<AnimePage> {
                 ElevatedButton(
                   onPressed: () {
                     setState(() {
-                      if (vus < total) {
+                      if (vus < widget.total) {
                         vus++;
                       }
                     });

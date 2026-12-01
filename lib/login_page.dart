@@ -1,5 +1,9 @@
+
 import 'package:flutter/material.dart';
+
+import 'main.dart';
 import 'home_page.dart';
+
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
 
@@ -49,13 +53,18 @@ class LoginPage extends StatelessWidget {
             ),
             const SizedBox(height: 32),
             ElevatedButton(
-              onPressed: () {
+              onPressed: () async {
+                await prefs.setBool('connecte', true);
+
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(content: Text('Bienvenue !')),
                 );
+
                 Navigator.pushReplacement(
                   context,
-                MaterialPageRoute(builder: (context) => const HomePage()),
+                  MaterialPageRoute(
+                    builder: (context) => const HomePage(),
+                  ),
                 );
               },
               child: const Text('Se connecter'),

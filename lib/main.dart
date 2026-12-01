@@ -1,8 +1,17 @@
-// TP 01 — Ma première app Flutter : correction (point de départ du TP 02)
 
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
 import 'login_page.dart';
-void main() {
+import 'home_page.dart';
+
+late SharedPreferences prefs;
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  prefs = await SharedPreferences.getInstance();
+
   runApp(const MyApp());
 }
 
@@ -11,6 +20,8 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final connecte = prefs.getBool('connecte') ?? false;
+
     return MaterialApp(
       debugShowCheckedModeBanner: false,
 
@@ -18,14 +29,21 @@ class MyApp extends StatelessWidget {
         colorSchemeSeed: Colors.lightGreen,
         appBarTheme: const AppBarTheme(
           backgroundColor: Colors.lightGreen,
+        ),
       ),
-      ),
-      home: const LoginPage(),
+
+      home: connecte ? const HomePage() : const LoginPage(),
     );
   }
 }
+
 /*
-Q1: Navigator.push(): Ouvre une nouvelle page en conversant la page précédente,donc on peut revenir en arrière.
-Q2: Navigator.pop(context) ferme la page ou le menu actuel avant d’ouvrir la page Animé.
-Q3: La page Animé a une flèche retour pour revenir à l’accueil, tandis que l’accueil est la page principale de l’application.
+Q1: Navigator.push() ouvre une nouvelle page en conservant
+la page précédente. On peut donc revenir en arrière.
+
+Q2: Navigator.pop(context) ferme la page actuelle
+et revient à la page précédente.
+
+Q3: La page Animé possède une flèche de retour pour revenir
+à la page précédente, tandis que l'accueil est la page principale.
 */
